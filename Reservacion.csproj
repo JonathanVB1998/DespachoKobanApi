@@ -264,6 +264,11 @@
     <Compile Include="Helpers\GenericErrorException.cs" />
     <Compile Include="Manager\BaseManager.cs" />
     <Compile Include="Manager\IManager\IBaseManager.cs" />
+    <Compile Include="Migrations\202510140603454_InitialCreate.cs" />
+    <Compile Include="Migrations\202510140603454_InitialCreate.Designer.cs">
+      <DependentUpon>202510140603454_InitialCreate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Dto\ErrorMessageDto.cs" />
     <Compile Include="Models\Dto\GenericErrorResponse.cs" />
     <Compile Include="Models\Enums\ErrorMessagesEnum.cs" />
@@ -443,6 +448,11 @@
     <None Include="packages.config" />
     <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
     <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\202510140603454_InitialCreate.resx">
+      <DependentUpon>202510140603454_InitialCreate.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
