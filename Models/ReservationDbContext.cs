@@ -9,5 +9,10 @@ namespace Reservacion.Models
             Configuration.LazyLoadingEnabled = false;
         }
         public virtual DbSet<ErrorMessage> ErrorMessage { get; set; }
+        public virtual DbSet<ConfigKoban> ConfigKoban { get; set; }
+        public virtual DbSet<GameMapKoban> GameMapKoban { get; set; }
+        public virtual DbSet<LevelKoban> LevelKoban { get; set; }
+        public virtual DbSet<RecordKoban> RecordKoban { get; set; }
+        public virtual DbSet<UserKoban> UserKoban { get; set; }
     }
 }
