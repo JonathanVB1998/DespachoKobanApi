@@ -10,7 +10,7 @@ namespace Reservacion.Repository
     {
         protected readonly ReservationDbContext context;
 
-        public ErrorMessageRepository(ReservationDbContext  context): base(context)
+        public ErrorMessageRepository(ReservationDbContext context) : base(context)
         {
             this.context = context;
         }
