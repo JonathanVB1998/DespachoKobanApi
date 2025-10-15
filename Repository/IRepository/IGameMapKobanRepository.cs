@@ -15,6 +15,7 @@ namespace Reservacion.Repository.IRepository
         string getTimeGame();
         List<RecordKoban> getRecordKoban();
         void MovementAdded(MovementAddedRequest movementAdded);
+        int userAdded(GamerRequest gamer);
         void recordKoban(MovementAddedRequest record);
         int finishLevel(MovementAddedRequest finishLevel);
         void resetMovements(MovementAddedRequest movementAdded);

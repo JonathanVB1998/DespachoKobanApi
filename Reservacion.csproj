@@ -298,6 +298,7 @@
     <Compile Include="Models\GenericResponse.cs" />
     <Compile Include="Models\MappingProfile.cs" />
     <Compile Include="Models\Request\GameMapRequest.cs" />
+    <Compile Include="Models\Request\GamerRequest.cs" />
     <Compile Include="Models\Request\MovementAddedRequest.cs" />
     <Compile Include="Models\ReservationDbContext.cs" />
     <Compile Include="Models\Tables\ConfigKoban.cs" />

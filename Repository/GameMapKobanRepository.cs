@@ -42,7 +42,7 @@ namespace Reservacion.Repository
 
         public void MovementAdded(MovementAddedRequest movementAdded)
         {
-            int GameMapId = _context.Set<GameMapKoban>() .Where(g => g.LevelId == movementAdded.LevelId).Select(g => g.GameMapId).FirstOrDefault();
+            int GameMapId = _context.Set<GameMapKoban>().Where(g => g.LevelId == movementAdded.LevelId).Select(g => g.GameMapId).FirstOrDefault();
 
             var existingMovement = _context.Set<GameLevelMovement>().FirstOrDefault(g => g.UserId == movementAdded.UserId && g.GameMapId == GameMapId);
 
@@ -69,10 +69,27 @@ namespace Reservacion.Repository
             // Guardar cambios
             _context.SaveChanges();
         }
-        
+
+        public int userAdded(GamerRequest gamer)
+        {
+
+            // No existe, agregamos nuevo registro
+            var newUser = new UserKoban
+            {
+                Name = gamer.Name,
+                IsActive = true,
+                CreateDate = DateTime.UtcNow
+            };
+
+            _context.Set<UserKoban>().Add(newUser);
+            _context.SaveChanges();
+
+            return newUser.UserId;
+        }
+
         public void recordKoban(MovementAddedRequest record)
         {
-            var user = _context.Set<UserKoban>() .Where(g => g.UserId == record.UserId).FirstOrDefault();
+            var user = _context.Set<UserKoban>().Where(g => g.UserId == record.UserId).FirstOrDefault();
 
             var existingMovement = _context.Set<GameLevelComplete>().Where(g => g.UserId == record.UserId);
 
@@ -94,11 +111,11 @@ namespace Reservacion.Repository
             // Guardar cambios
             _context.SaveChanges();
         }
-       
+
         public int finishLevel(MovementAddedRequest finishLevel)
         {
-            int GameMapId = _context.Set<GameMapKoban>() .Where(g => g.LevelId == finishLevel.LevelId).Select(g => g.GameMapId).FirstOrDefault();
-            int previousGameMapId = _context.Set<GameMapKoban>() .Where(g => g.LevelId == (finishLevel.LevelId - 1)).Select(g => g.GameMapId).FirstOrDefault();
+            int GameMapId = _context.Set<GameMapKoban>().Where(g => g.LevelId == finishLevel.LevelId).Select(g => g.GameMapId).FirstOrDefault();
+            int previousGameMapId = _context.Set<GameMapKoban>().Where(g => g.LevelId == (finishLevel.LevelId - 1)).Select(g => g.GameMapId).FirstOrDefault();
 
             var existingLevelComplete = _context.Set<GameLevelComplete>().FirstOrDefault(g => g.GameMapId == GameMapId && g.UserId == finishLevel.UserId);
 
@@ -160,7 +177,7 @@ namespace Reservacion.Repository
         public void resetMovements(MovementAddedRequest movementAdded)
         {
             var movementToDelete = _context.Set<GameLevelMovement>().Where(m => m.UserId == movementAdded.UserId);
-            
+
             // Guardar cambios
             if (movementToDelete != null)
             {
@@ -168,11 +185,11 @@ namespace Reservacion.Repository
                 _context.SaveChanges();
             }
         }
-       
+
         public void resetLevelComplete(MovementAddedRequest movementAdded)
         {
             var levelCompleteToDelete = _context.Set<GameLevelComplete>().Where(m => m.UserId == movementAdded.UserId);
-            
+
             // Guardar cambios
             if (levelCompleteToDelete != null)
             {

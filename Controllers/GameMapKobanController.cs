@@ -133,7 +133,24 @@ namespace Reservacion.Controllers
                 return InternalServerError(ex);
             }
         }
-        
+
+        [HttpPost]
+        [Route("userAdded")]
+        public IHttpActionResult userAdded(GamerRequest gamer)
+        {
+            try
+            {
+                return Ok(new GenericResponse
+                {
+                    Data = _manager.userAdded(gamer)
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
         [HttpPost]
         [Route("recordKoban")]
         public IHttpActionResult recordKoban(MovementAddedRequest record)
