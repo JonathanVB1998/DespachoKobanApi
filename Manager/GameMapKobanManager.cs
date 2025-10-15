@@ -76,9 +76,9 @@ namespace Reservacion.Manager
             _gameMapKobanRepository.MovementAdded(movementAdded);
         }
 
-        public void finishLevel(MovementAddedRequest finishLevel)
+        public int finishLevel(MovementAddedRequest finishLevel)
         {
-            _gameMapKobanRepository.finishLevel(finishLevel);
+            return _gameMapKobanRepository.finishLevel(finishLevel);
         }
 
         public void resetMovements(MovementAddedRequest movementAdded)

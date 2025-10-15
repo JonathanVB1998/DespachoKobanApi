@@ -123,11 +123,11 @@ namespace Reservacion.Controllers
         {
             try
             {
-                _manager.finishLevel(finishLevel);
+                
 
                 return Ok(new GenericResponse
                 {
-                    Data = 1
+                    Data = _manager.finishLevel(finishLevel)
                 });
             }
             catch (Exception ex)

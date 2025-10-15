@@ -64,7 +64,7 @@ namespace Reservacion.Repository
             _context.SaveChanges();
         }
        
-        public void finishLevel(MovementAddedRequest finishLevel)
+        public int finishLevel(MovementAddedRequest finishLevel)
         {
             int GameMapId = _context.Set<GameMapKoban>() .Where(g => g.LevelId == finishLevel.LevelId).Select(g => g.GameMapId).FirstOrDefault();
             int previousGameMapId = _context.Set<GameMapKoban>() .Where(g => g.LevelId == (finishLevel.LevelId - 1)).Select(g => g.GameMapId).FirstOrDefault();
@@ -76,7 +76,7 @@ namespace Reservacion.Repository
             int movementsMade = existingMovement.Movement;  // movimientos reales del jugador
             int minMovements = 12;   // mínimo ideal para completar el nivel
 
-            int pointsLevel1 = CalculateLevelPoints(movementsMade, minMovements);
+            int pointsLevel = CalculateLevelPoints(movementsMade, minMovements);
 
             if (existingLevelComplete == null)
             {
@@ -86,7 +86,7 @@ namespace Reservacion.Repository
                     GameMapId = GameMapId,
                     UserId = finishLevel.UserId,
                     TimeFinish = TimeSpan.ParseExact(finishLevel.Minutes, @"m\:ss", null),
-                    Score = pointsLevel1
+                    Score = pointsLevel
                 };
 
                 _context.Set<GameLevelComplete>().Add(levelComplete);
@@ -99,6 +99,8 @@ namespace Reservacion.Repository
             }
             // Guardar cambios
             _context.SaveChanges();
+
+            return pointsLevel;
         }
 
         public int CalculateLevelPoints(int movementsMade, int minMovements)
