@@ -10,5 +10,6 @@ namespace Reservacion.Repository.IRepository
     {
         string getMapLevel(int level);
         int getTotalMaps();
+        string getTimeGame();
     }
 }

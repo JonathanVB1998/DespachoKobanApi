@@ -64,5 +64,10 @@ namespace Reservacion.Manager
         {
             return _gameMapKobanRepository.getTotalMaps();
         }
+       
+        public string getTimeGame()
+        {
+            return _gameMapKobanRepository.getTimeGame();
+        }
     }
 }

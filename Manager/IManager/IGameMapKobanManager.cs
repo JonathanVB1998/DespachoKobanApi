@@ -11,5 +11,6 @@ namespace Reservacion.Manager.IManager
     {
         string getMapLevel(int level);
         int getTotalMaps();
+        string getTimeGame();
     }
 }

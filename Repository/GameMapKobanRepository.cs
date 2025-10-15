@@ -26,5 +26,10 @@ namespace Reservacion.Repository
         {
             return _context.Set<GameMapKoban>().Where(m => m.IsActive).Count();
         }
+        
+        public string getTimeGame()
+        {
+            return _context.Set<ConfigKoban>().Where(c => c.ConfigId == 1).Select(c => c.ValueConfig).FirstOrDefault();
+        }
     }
 }

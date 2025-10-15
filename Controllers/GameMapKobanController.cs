@@ -63,6 +63,7 @@ namespace Reservacion.Controllers
                 return InternalServerError(ex);
             }
         }
+
         [HttpGet]
         [Route("getTotalMaps")]
         public IHttpActionResult getTotalMaps()
@@ -79,6 +80,23 @@ namespace Reservacion.Controllers
                 return InternalServerError(ex);
             }
         }
-        
+
+        [HttpGet]
+        [Route("getTimeGame")]
+        public IHttpActionResult getTimeGame()
+        {
+            try
+            {
+                return Ok(new GenericResponse
+                {
+                    Data = _manager.getTimeGame()
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
     }
 }
