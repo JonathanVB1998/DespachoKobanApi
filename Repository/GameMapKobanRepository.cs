@@ -102,5 +102,17 @@ namespace Reservacion.Repository
                 _context.SaveChanges();
             }
         }
+       
+        public void resetLevelComplete(MovementAddedRequest movementAdded)
+        {
+            var levelCompleteToDelete = _context.Set<GameLevelComplete>().Where(m => m.UserId == movementAdded.UserId);
+            
+            // Guardar cambios
+            if (levelCompleteToDelete != null)
+            {
+                _context.Set<GameLevelComplete>().RemoveRange(levelCompleteToDelete);
+                _context.SaveChanges();
+            }
+        }
     }
 }

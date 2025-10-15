@@ -155,5 +155,24 @@ namespace Reservacion.Controllers
             }
         }
 
+        [HttpPost]
+        [Route("resetLevelComplete")]
+        public IHttpActionResult resetLevelComplete(MovementAddedRequest movementAdded)
+        {
+            try
+            {
+                _manager.resetLevelComplete(movementAdded);
+
+                return Ok(new GenericResponse
+                {
+                    Data = 1
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
     }
 }
