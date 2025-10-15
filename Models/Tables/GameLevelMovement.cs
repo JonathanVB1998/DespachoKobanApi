@@ -11,7 +11,7 @@ namespace Reservacion.Models.Tables
     public partial class GameLevelMovement
     {
         [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int GameLevelMovementId { get; set; }
 
         [Required]

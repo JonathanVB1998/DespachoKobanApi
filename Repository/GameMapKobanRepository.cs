@@ -27,26 +27,39 @@ namespace Reservacion.Repository
         {
             return _context.Set<GameMapKoban>().Where(m => m.IsActive).Count();
         }
-        
+
         public string getTimeGame()
         {
             return _context.Set<ConfigKoban>().Where(c => c.ConfigId == 1).Select(c => c.ValueConfig).FirstOrDefault();
         }
-        
+
         public void MovementAdded(MovementAddedRequest movementAdded)
         {
-            int GameMapId = _context.Set<GameMapKoban>().Where(g => g.LevelId == movementAdded.LevelId).Select(g => g.GameMapId).FirstOrDefault();
-            int movement = _context.Set<GameLevelMovement>().Where(g => g.UserId == movementAdded.UserId && g.GameMapId == GameMapId).Select(g => g.Movement).FirstOrDefault();
+            int GameMapId = _context.Set<GameMapKoban>() .Where(g => g.LevelId == movementAdded.LevelId).Select(g => g.GameMapId).FirstOrDefault();
 
-            var newMovement = new GameLevelMovement
+            var existingMovement = _context.Set<GameLevelMovement>().FirstOrDefault(g => g.UserId == movementAdded.UserId && g.GameMapId == GameMapId);
+
+            if (existingMovement == null)
             {
-                GameMapId = GameMapId,
-                UserId = movementAdded.UserId,
-                Movement = movement + 1,
-                CreateDate = DateTime.UtcNow
-            };
+                // No existe, agregamos nuevo registro
+                var newMovement = new GameLevelMovement
+                {
+                    GameMapId = GameMapId,
+                    UserId = movementAdded.UserId,
+                    Movement = 1,
+                    CreateDate = DateTime.UtcNow
+                };
 
-            _context.Set<GameLevelMovement>().Add(newMovement); // Agregar registro
+                _context.Set<GameLevelMovement>().Add(newMovement);
+            }
+            else
+            {
+                // Existe, actualizamos
+                existingMovement.Movement += 1;
+                existingMovement.CreateDate = DateTime.UtcNow;
+                // No necesitas llamar a Update() en EF6
+            }
+            // Guardar cambios
             _context.SaveChanges();
         }
     }
