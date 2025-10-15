@@ -1,0 +1,63 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using Reservacion.Manager.IManager;
+using Reservacion.Models.Dto;
+using Reservacion.Models.Tables;
+using Reservacion.Repository.IRepository;
+
+namespace Reservacion.Manager
+{
+    public class GameMapKobanManager : BaseManager<GameMapKobanDto, GameMapKoban>, IGameMapKobanManager
+    {
+        public readonly IGameMapKobanRepository _gameMapKobanRepository;
+
+        public GameMapKobanManager(IGameMapKobanRepository repository) : base(repository)
+        {
+            _gameMapKobanRepository = repository;
+        }
+
+        public override GameMapKoban AddConvert(GameMapKobanDto viewModel)
+        {
+            return new GameMapKoban()
+            {
+                GameMapId = viewModel.GameMapId,
+                LevelId = viewModel.LevelId,
+                Map = viewModel.Map,
+                IsActive = viewModel.IsActive
+            };
+        }
+
+        public override GameMapKoban UpdatedConverter(GameMapKobanDto viewModel, GameMapKoban entity)
+        {
+            entity.Map = viewModel.Map;
+            entity.IsActive = viewModel.IsActive;
+
+            return entity;
+        }
+
+        public override GameMapKobanDto SingleConverter(GameMapKoban entity)
+        {
+            return new GameMapKobanDto()
+            {
+                Map = entity.Map,
+                IsActive = entity.IsActive
+            };
+        }
+
+        public override List<GameMapKobanDto> CollectionConverter(List<GameMapKoban> entities)
+        {
+            return entities.Select(p => new GameMapKobanDto()
+            {
+                Map = p.Map,
+                IsActive = p.IsActive
+            }).ToList();
+        }
+
+        public string getMapLevel(int level)
+        {
+            return _gameMapKobanRepository.getMapLevel(level);
+        }
+    }
+}
