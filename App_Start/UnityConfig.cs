@@ -20,14 +20,15 @@ namespace Reservacion
             container.RegisterFactory<IMapper>(c => mapperConfig.CreateMapper());
 
             #region Repository
-            
+            container.RegisterType<IGameMapKobanRepository, GameMapKobanRepository>();
 
 
             #endregion
 
             #region Manager
+            container.RegisterType<IGameMapKobanManager, GameMapKobanManager>();
 
-          
+
 
             #endregion
 

@@ -254,22 +254,27 @@
     <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.cs" />
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
     <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\GameMapKobanController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Filters\BaseFilter.cs" />
     <Compile Include="Filters\IFilter.cs" />
+    <Compile Include="Filters\GameMapKobanFilter.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Helpers\ErrorGenerator.cs" />
     <Compile Include="Helpers\GenericErrorException.cs" />
     <Compile Include="Manager\BaseManager.cs" />
+    <Compile Include="Manager\GameMapKobanManager.cs" />
     <Compile Include="Manager\IManager\IBaseManager.cs" />
+    <Compile Include="Manager\IManager\IGameMapKobanManager.cs" />
     <Compile Include="Migrations\202510140603454_InitialCreate.cs" />
     <Compile Include="Migrations\202510140603454_InitialCreate.Designer.cs">
       <DependentUpon>202510140603454_InitialCreate.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Dto\ErrorMessageDto.cs" />
+    <Compile Include="Models\Dto\GameMapKobanDto.cs" />
     <Compile Include="Models\Dto\GenericErrorResponse.cs" />
     <Compile Include="Models\Enums\ErrorMessagesEnum.cs" />
     <Compile Include="Models\ErrorMessageDto.cs" />
@@ -285,8 +290,10 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repository\BaseRepository.cs" />
     <Compile Include="Repository\ErrorMessageRepository.cs" />
+    <Compile Include="Repository\GameMapKobanRepository.cs" />
     <Compile Include="Repository\IRepository\IBaseRepository.cs" />
     <Compile Include="Repository\IRepository\IErrorMessageRepository.cs" />
+    <Compile Include="Repository\IRepository\IGameMapKobanRepository.cs" />
     <Compile Include="Utils\EnumActions.cs" />
     <Compile Include="Utils\FieldsFilter.cs" />
     <Compile Include="Utils\GenericObject.cs" />
@@ -369,6 +376,7 @@
     <Folder Include="Views\City\" />
     <Folder Include="Views\Client\" />
     <Folder Include="Views\Country\" />
+    <Folder Include="Views\GameMapKoban\" />
     <Folder Include="Views\ReservationPayment\" />
     <Folder Include="Views\Reservation\" />
     <Folder Include="Views\Rol\" />
