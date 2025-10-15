@@ -13,5 +13,6 @@ namespace Reservacion.Repository.IRepository
         int getTotalMaps();
         string getTimeGame();
         void MovementAdded(MovementAddedRequest movementAdded);
+        void resetMovements(MovementAddedRequest movementAdded);
     }
 }

@@ -75,5 +75,10 @@ namespace Reservacion.Manager
         {
             _gameMapKobanRepository.MovementAdded(movementAdded);
         }
+
+        public void resetMovements(MovementAddedRequest movementAdded)
+        {
+            _gameMapKobanRepository.resetMovements(movementAdded);
+        }
     }
 }
