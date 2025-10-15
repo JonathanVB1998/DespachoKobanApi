@@ -59,5 +59,10 @@ namespace Reservacion.Manager
         {
             return _gameMapKobanRepository.getMapLevel(level);
         }
+
+        public int getTotalMaps()
+        {
+            return _gameMapKobanRepository.getTotalMaps();
+        }
     }
 }

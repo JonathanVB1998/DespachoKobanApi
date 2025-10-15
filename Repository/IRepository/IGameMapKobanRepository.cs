@@ -9,5 +9,6 @@ namespace Reservacion.Repository.IRepository
     public interface IGameMapKobanRepository : IBaseRepository<GameMapKoban>
     {
         string getMapLevel(int level);
+        int getTotalMaps();
     }
 }

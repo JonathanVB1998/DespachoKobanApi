@@ -63,5 +63,22 @@ namespace Reservacion.Controllers
                 return InternalServerError(ex);
             }
         }
+        [HttpGet]
+        [Route("getTotalMaps")]
+        public IHttpActionResult getTotalMaps()
+        {
+            try
+            {
+                return Ok(new GenericResponse
+                {
+                    Data = _manager.getTotalMaps()
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+        
     }
 }
