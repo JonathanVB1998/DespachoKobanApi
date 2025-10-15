@@ -13,6 +13,7 @@ namespace Reservacion.Models.Tables
         public UserKoban()
         {
             RecordKoban = new HashSet<RecordKoban>();
+            GameLevelMovement = new HashSet<GameLevelMovement>();
         }
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
@@ -27,6 +28,7 @@ namespace Reservacion.Models.Tables
         [Required]
         public DateTime CreateDate { get; set; }
         public virtual ICollection<RecordKoban> RecordKoban { get; set; }
+        public virtual ICollection<GameLevelMovement> GameLevelMovement { get; set; }
 
 
     }
