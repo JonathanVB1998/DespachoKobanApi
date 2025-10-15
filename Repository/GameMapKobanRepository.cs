@@ -62,6 +62,34 @@ namespace Reservacion.Repository
             // Guardar cambios
             _context.SaveChanges();
         }
+       
+        public void finishLevel(MovementAddedRequest finishLevel)
+        {
+            int GameMapId = _context.Set<GameMapKoban>() .Where(g => g.LevelId == finishLevel.LevelId).Select(g => g.GameMapId).FirstOrDefault();
+
+            var existingMovement = _context.Set<GameLevelComplete>().FirstOrDefault(g => g.GameMapId == GameMapId && g.UserId == finishLevel.UserId);
+
+            if (existingMovement == null)
+            {
+                // No existe, agregamos nuevo registro
+                var levelComplete = new GameLevelComplete
+                {
+                    GameMapId = GameMapId,
+                    UserId = finishLevel.UserId,
+                    TimeFinish = TimeSpan.ParseExact(finishLevel.Minutes, @"m\:ss", null)
+                };
+
+                _context.Set<GameLevelComplete>().Add(levelComplete);
+            }
+            else
+            {
+                // Existe, actualizamos
+                existingMovement.TimeFinish = TimeSpan.ParseExact(finishLevel.Minutes, @"m\:ss", null);
+                // No necesitas llamar a Update() en EF6
+            }
+            // Guardar cambios
+            _context.SaveChanges();
+        }
         
         public void resetMovements(MovementAddedRequest movementAdded)
         {

@@ -116,7 +116,26 @@ namespace Reservacion.Controllers
                 return InternalServerError(ex);
             }
         }
-        
+
+        [HttpPost]
+        [Route("finishLevel")]
+        public IHttpActionResult finishLevel(MovementAddedRequest finishLevel)
+        {
+            try
+            {
+                _manager.finishLevel(finishLevel);
+
+                return Ok(new GenericResponse
+                {
+                    Data = 1
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
         [HttpPost]
         [Route("resetMovements")]
         public IHttpActionResult resetMovements(MovementAddedRequest movementAdded)
