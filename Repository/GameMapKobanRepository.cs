@@ -1,4 +1,5 @@
 ﻿using Reservacion.Models;
+using Reservacion.Models.Dto;
 using Reservacion.Models.Request;
 using Reservacion.Models.Tables;
 using Reservacion.Repository.IRepository;
@@ -22,6 +23,11 @@ namespace Reservacion.Repository
         public string getMapLevel(int level)
         {
             return _context.Set<GameMapKoban>().Where(m => m.LevelId == level).Select(m => m.Map).FirstOrDefault();
+        }
+
+        public List<RecordKoban> getRecordKoban()
+        {
+            return _context.Set<RecordKoban>().ToList();
         }
 
         public int getTotalMaps()

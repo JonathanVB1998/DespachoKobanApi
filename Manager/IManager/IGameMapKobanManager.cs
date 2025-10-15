@@ -12,6 +12,7 @@ namespace Reservacion.Manager.IManager
     {
         string getMapLevel(int level);
         int getTotalMaps();
+        List<RecordKobanDto> getRecordKoban();
         string getTimeGame();
         void MovementAdded(MovementAddedRequest movementAdded);
         void recordKoban(MovementAddedRequest record);

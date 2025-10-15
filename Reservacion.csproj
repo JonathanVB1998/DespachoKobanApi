@@ -292,6 +292,7 @@
     <Compile Include="Models\Dto\ErrorMessageDto.cs" />
     <Compile Include="Models\Dto\GameMapKobanDto.cs" />
     <Compile Include="Models\Dto\GenericErrorResponse.cs" />
+    <Compile Include="Models\Dto\RecordKobanDto.cs" />
     <Compile Include="Models\Enums\ErrorMessagesEnum.cs" />
     <Compile Include="Models\ErrorMessageDto.cs" />
     <Compile Include="Models\GenericResponse.cs" />

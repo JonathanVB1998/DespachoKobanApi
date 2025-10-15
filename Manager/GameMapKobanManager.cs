@@ -70,7 +70,21 @@ namespace Reservacion.Manager
         {
             return _gameMapKobanRepository.getTimeGame();
         }
-        
+        public List<RecordKobanDto> getRecordKoban()
+        {
+            var records = _gameMapKobanRepository.getRecordKoban();
+            var dtos = records.Select(r => new RecordKobanDto()
+            {
+                RecordId = r.RecordId,
+                UserId = r.UserId,
+                NameGamer = r.NameGamer,
+                Point = r.Point,
+                time = r.time
+            }).ToList();
+
+            return dtos;
+        }
+
         public void MovementAdded(MovementAddedRequest movementAdded)
         {
             _gameMapKobanRepository.MovementAdded(movementAdded);

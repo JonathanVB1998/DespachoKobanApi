@@ -82,6 +82,23 @@ namespace Reservacion.Controllers
         }
 
         [HttpGet]
+        [Route("getRecordKoban")]
+        public IHttpActionResult getRecordKoban()
+        {
+            try
+            {
+                return Ok(new GenericResponse
+                {
+                    Data = _manager.getRecordKoban()
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [HttpGet]
         [Route("getTimeGame")]
         public IHttpActionResult getTimeGame()
         {
