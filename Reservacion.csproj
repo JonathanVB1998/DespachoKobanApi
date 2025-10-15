@@ -280,6 +280,7 @@
     <Compile Include="Models\ErrorMessageDto.cs" />
     <Compile Include="Models\GenericResponse.cs" />
     <Compile Include="Models\MappingProfile.cs" />
+    <Compile Include="Models\Request\GameMapRequest.cs" />
     <Compile Include="Models\ReservationDbContext.cs" />
     <Compile Include="Models\Tables\ConfigKoban.cs" />
     <Compile Include="Models\Tables\ErrorMessage.cs" />
@@ -371,7 +372,6 @@
     <Folder Include="App_Data\" />
     <Folder Include="DataBase\Creates\" />
     <Folder Include="DataBase\Inserts\" />
-    <Folder Include="Models\Request\" />
     <Folder Include="Models\Response\" />
     <Folder Include="Views\City\" />
     <Folder Include="Views\Client\" />

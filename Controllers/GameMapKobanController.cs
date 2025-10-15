@@ -1,7 +1,11 @@
 ﻿using Reservacion.Filters;
 using Reservacion.Manager.IManager;
+using Reservacion.Models;
 using Reservacion.Models.Dto;
 using Reservacion.Models.Tables;
+using Reservacion.Models.Request;
+using System;
+using System.Collections.Generic;
 using System.Web.Http;
 using HttpDeleteAttribute = System.Web.Http.HttpDeleteAttribute;
 using HttpGetAttribute = System.Web.Http.HttpGetAttribute;
@@ -42,5 +46,22 @@ namespace Reservacion.Controllers
         [HttpPatch]
         [Route("update")]
         public override IHttpActionResult Update(int id, [FromBody] GameMapKobanDto state) => base.Update(id, state);
+
+        [HttpPost]
+        [Route("getMapLevel")]
+        public IHttpActionResult getMapLevel(GameMapRequest gameMap)
+        {
+            try
+            {
+                return Ok(new GenericResponse
+                {
+                    Data = _manager.getMapLevel(gameMap.Level)
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
     }
 }

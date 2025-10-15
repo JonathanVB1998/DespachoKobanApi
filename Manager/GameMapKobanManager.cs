@@ -54,5 +54,10 @@ namespace Reservacion.Manager
                 IsActive = p.IsActive
             }).ToList();
         }
+
+        public string getMapLevel(int level)
+        {
+            return _gameMapKobanRepository.getMapLevel(level);
+        }
     }
 }

@@ -9,5 +9,6 @@ namespace Reservacion.Manager.IManager
 {
     public interface IGameMapKobanManager : IBaseManager<GameMapKobanDto, GameMapKoban>
     {
+        string getMapLevel(int level);
     }
 }

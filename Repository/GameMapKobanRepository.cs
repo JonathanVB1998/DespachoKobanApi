@@ -16,5 +16,10 @@ namespace Reservacion.Repository
         {
             this.context = context;
         }
+
+        public string getMapLevel(int level)
+        {
+            return _context.Set<GameMapKoban>().Where(m => m.LevelId == level).Select(m => m.Map).FirstOrDefault();
+        }
     }
 }
