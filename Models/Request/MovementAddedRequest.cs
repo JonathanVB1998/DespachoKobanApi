@@ -9,5 +9,6 @@ namespace Reservacion.Models.Request
     {
         public int LevelId { get; set; }
         public int UserId { get; set; }
+        public string Minutes { get; set; }
     }
 }

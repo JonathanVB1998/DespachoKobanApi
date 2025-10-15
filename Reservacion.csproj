@@ -280,6 +280,14 @@
     <Compile Include="Migrations\202510150702450_Incremental_TablaMovimientos.Designer.cs">
       <DependentUpon>202510150702450_Incremental_TablaMovimientos.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202510150745567_AddProductTable.cs" />
+    <Compile Include="Migrations\202510150745567_AddProductTable.Designer.cs">
+      <DependentUpon>202510150745567_AddProductTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202510150824581_AddPuntuajeNivelCompletado.cs" />
+    <Compile Include="Migrations\202510150824581_AddPuntuajeNivelCompletado.Designer.cs">
+      <DependentUpon>202510150824581_AddPuntuajeNivelCompletado.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Dto\ErrorMessageDto.cs" />
     <Compile Include="Models\Dto\GameMapKobanDto.cs" />
@@ -293,6 +301,7 @@
     <Compile Include="Models\ReservationDbContext.cs" />
     <Compile Include="Models\Tables\ConfigKoban.cs" />
     <Compile Include="Models\Tables\ErrorMessage.cs" />
+    <Compile Include="Models\Tables\GameLevelComplete.cs" />
     <Compile Include="Models\Tables\GameLevelMovement.cs" />
     <Compile Include="Models\Tables\GameMapKoban.cs" />
     <Compile Include="Models\Tables\LevelKoban.cs" />
@@ -476,6 +485,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202510150702450_Incremental_TablaMovimientos.resx">
       <DependentUpon>202510150702450_Incremental_TablaMovimientos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510150745567_AddProductTable.resx">
+      <DependentUpon>202510150745567_AddProductTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510150824581_AddPuntuajeNivelCompletado.resx">
+      <DependentUpon>202510150824581_AddPuntuajeNivelCompletado.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

@@ -13,6 +13,7 @@ namespace Reservacion.Models.Tables
         public GameMapKoban()
         {
             GameLevelMovement = new HashSet<GameLevelMovement>();
+            GameLevelComplete = new HashSet<GameLevelComplete>();
         }
 
         [Key]
@@ -29,6 +30,7 @@ namespace Reservacion.Models.Tables
         public bool IsActive { get; set; }
         public virtual LevelKoban LevelKoban { get; set; }
         public virtual ICollection<GameLevelMovement> GameLevelMovement { get; set; }
+        public virtual ICollection<GameLevelComplete> GameLevelComplete { get; set; }
 
 
     }

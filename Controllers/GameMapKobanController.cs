@@ -118,12 +118,69 @@ namespace Reservacion.Controllers
         }
         
         [HttpPost]
+        [Route("recordKoban")]
+        public IHttpActionResult recordKoban(MovementAddedRequest record)
+        {
+            try
+            {
+                _manager.recordKoban(record);
+
+                return Ok(new GenericResponse
+                {
+                    Data = 1
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [HttpPost]
+        [Route("finishLevel")]
+        public IHttpActionResult finishLevel(MovementAddedRequest finishLevel)
+        {
+            try
+            {
+                
+
+                return Ok(new GenericResponse
+                {
+                    Data = _manager.finishLevel(finishLevel)
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [HttpPost]
         [Route("resetMovements")]
         public IHttpActionResult resetMovements(MovementAddedRequest movementAdded)
         {
             try
             {
                 _manager.resetMovements(movementAdded);
+
+                return Ok(new GenericResponse
+                {
+                    Data = 1
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [HttpPost]
+        [Route("resetLevelComplete")]
+        public IHttpActionResult resetLevelComplete(MovementAddedRequest movementAdded)
+        {
+            try
+            {
+                _manager.resetLevelComplete(movementAdded);
 
                 return Ok(new GenericResponse
                 {

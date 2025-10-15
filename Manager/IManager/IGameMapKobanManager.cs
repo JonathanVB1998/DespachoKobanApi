@@ -14,6 +14,9 @@ namespace Reservacion.Manager.IManager
         int getTotalMaps();
         string getTimeGame();
         void MovementAdded(MovementAddedRequest movementAdded);
+        void recordKoban(MovementAddedRequest record);
+        int finishLevel(MovementAddedRequest finishLevel);
         void resetMovements(MovementAddedRequest movementAdded);
+        void resetLevelComplete(MovementAddedRequest movementAdded);
     }
 }

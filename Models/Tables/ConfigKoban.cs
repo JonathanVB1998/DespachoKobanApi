@@ -17,6 +17,6 @@ namespace Reservacion.Models.Tables
         [Required]
         public string ValueConfig { get; set; }
 
-
+        
     }
 }
