@@ -14,5 +14,6 @@ namespace Reservacion.Models
         public virtual DbSet<LevelKoban> LevelKoban { get; set; }
         public virtual DbSet<RecordKoban> RecordKoban { get; set; }
         public virtual DbSet<UserKoban> UserKoban { get; set; }
+        public virtual DbSet<GameLevelMovement> GameLevelMovement { get; set; }
     }
 }

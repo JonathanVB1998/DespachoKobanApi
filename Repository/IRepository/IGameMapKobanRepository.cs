@@ -1,4 +1,5 @@
-﻿using Reservacion.Models.Tables;
+﻿using Reservacion.Models.Request;
+using Reservacion.Models.Tables;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,5 +10,9 @@ namespace Reservacion.Repository.IRepository
     public interface IGameMapKobanRepository : IBaseRepository<GameMapKoban>
     {
         string getMapLevel(int level);
+        int getTotalMaps();
+        string getTimeGame();
+        void MovementAdded(MovementAddedRequest movementAdded);
+        void resetMovements(MovementAddedRequest movementAdded);
     }
 }

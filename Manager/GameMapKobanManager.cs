@@ -1,11 +1,12 @@
-﻿using System;
+﻿using Reservacion.Manager.IManager;
+using Reservacion.Models.Dto;
+using Reservacion.Models.Request;
+using Reservacion.Models.Tables;
+using Reservacion.Repository.IRepository;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using Reservacion.Manager.IManager;
-using Reservacion.Models.Dto;
-using Reservacion.Models.Tables;
-using Reservacion.Repository.IRepository;
 
 namespace Reservacion.Manager
 {
@@ -58,6 +59,26 @@ namespace Reservacion.Manager
         public string getMapLevel(int level)
         {
             return _gameMapKobanRepository.getMapLevel(level);
+        }
+
+        public int getTotalMaps()
+        {
+            return _gameMapKobanRepository.getTotalMaps();
+        }
+       
+        public string getTimeGame()
+        {
+            return _gameMapKobanRepository.getTimeGame();
+        }
+        
+        public void MovementAdded(MovementAddedRequest movementAdded)
+        {
+            _gameMapKobanRepository.MovementAdded(movementAdded);
+        }
+
+        public void resetMovements(MovementAddedRequest movementAdded)
+        {
+            _gameMapKobanRepository.resetMovements(movementAdded);
         }
     }
 }

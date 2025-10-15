@@ -1,4 +1,5 @@
 ﻿using Reservacion.Models;
+using Reservacion.Models.Request;
 using Reservacion.Models.Tables;
 using Reservacion.Repository.IRepository;
 using System;
@@ -20,6 +21,58 @@ namespace Reservacion.Repository
         public string getMapLevel(int level)
         {
             return _context.Set<GameMapKoban>().Where(m => m.LevelId == level).Select(m => m.Map).FirstOrDefault();
+        }
+
+        public int getTotalMaps()
+        {
+            return _context.Set<GameMapKoban>().Where(m => m.IsActive).Count();
+        }
+
+        public string getTimeGame()
+        {
+            return _context.Set<ConfigKoban>().Where(c => c.ConfigId == 1).Select(c => c.ValueConfig).FirstOrDefault();
+        }
+
+        public void MovementAdded(MovementAddedRequest movementAdded)
+        {
+            int GameMapId = _context.Set<GameMapKoban>() .Where(g => g.LevelId == movementAdded.LevelId).Select(g => g.GameMapId).FirstOrDefault();
+
+            var existingMovement = _context.Set<GameLevelMovement>().FirstOrDefault(g => g.UserId == movementAdded.UserId && g.GameMapId == GameMapId);
+
+            if (existingMovement == null)
+            {
+                // No existe, agregamos nuevo registro
+                var newMovement = new GameLevelMovement
+                {
+                    GameMapId = GameMapId,
+                    UserId = movementAdded.UserId,
+                    Movement = 1,
+                    CreateDate = DateTime.UtcNow
+                };
+
+                _context.Set<GameLevelMovement>().Add(newMovement);
+            }
+            else
+            {
+                // Existe, actualizamos
+                existingMovement.Movement += 1;
+                existingMovement.CreateDate = DateTime.UtcNow;
+                // No necesitas llamar a Update() en EF6
+            }
+            // Guardar cambios
+            _context.SaveChanges();
+        }
+        
+        public void resetMovements(MovementAddedRequest movementAdded)
+        {
+            var movementToDelete = _context.Set<GameLevelMovement>().Where(m => m.UserId == movementAdded.UserId);
+            
+            // Guardar cambios
+            if (movementToDelete != null)
+            {
+                _context.Set<GameLevelMovement>().RemoveRange(movementToDelete);
+                _context.SaveChanges();
+            }
         }
     }
 }

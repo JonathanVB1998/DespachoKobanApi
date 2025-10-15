@@ -63,5 +63,78 @@ namespace Reservacion.Controllers
                 return InternalServerError(ex);
             }
         }
+
+        [HttpGet]
+        [Route("getTotalMaps")]
+        public IHttpActionResult getTotalMaps()
+        {
+            try
+            {
+                return Ok(new GenericResponse
+                {
+                    Data = _manager.getTotalMaps()
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [HttpGet]
+        [Route("getTimeGame")]
+        public IHttpActionResult getTimeGame()
+        {
+            try
+            {
+                return Ok(new GenericResponse
+                {
+                    Data = _manager.getTimeGame()
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [HttpPost]
+        [Route("movementAdded")]
+        public IHttpActionResult MovementAdded(MovementAddedRequest movementAdded)
+        {
+            try
+            {
+                _manager.MovementAdded(movementAdded);
+
+                return Ok(new GenericResponse
+                {
+                    Data = 1
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+        
+        [HttpPost]
+        [Route("resetMovements")]
+        public IHttpActionResult resetMovements(MovementAddedRequest movementAdded)
+        {
+            try
+            {
+                _manager.resetMovements(movementAdded);
+
+                return Ok(new GenericResponse
+                {
+                    Data = 1
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
     }
 }

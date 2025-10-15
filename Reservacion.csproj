@@ -272,6 +272,14 @@
     <Compile Include="Migrations\202510140603454_InitialCreate.Designer.cs">
       <DependentUpon>202510140603454_InitialCreate.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202510150605542_AddMovimentGame.cs" />
+    <Compile Include="Migrations\202510150605542_AddMovimentGame.Designer.cs">
+      <DependentUpon>202510150605542_AddMovimentGame.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202510150702450_Incremental_TablaMovimientos.cs" />
+    <Compile Include="Migrations\202510150702450_Incremental_TablaMovimientos.Designer.cs">
+      <DependentUpon>202510150702450_Incremental_TablaMovimientos.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Dto\ErrorMessageDto.cs" />
     <Compile Include="Models\Dto\GameMapKobanDto.cs" />
@@ -281,9 +289,11 @@
     <Compile Include="Models\GenericResponse.cs" />
     <Compile Include="Models\MappingProfile.cs" />
     <Compile Include="Models\Request\GameMapRequest.cs" />
+    <Compile Include="Models\Request\MovementAddedRequest.cs" />
     <Compile Include="Models\ReservationDbContext.cs" />
     <Compile Include="Models\Tables\ConfigKoban.cs" />
     <Compile Include="Models\Tables\ErrorMessage.cs" />
+    <Compile Include="Models\Tables\GameLevelMovement.cs" />
     <Compile Include="Models\Tables\GameMapKoban.cs" />
     <Compile Include="Models\Tables\LevelKoban.cs" />
     <Compile Include="Models\Tables\RecordKoban.cs" />
@@ -460,6 +470,12 @@
   <ItemGroup>
     <EmbeddedResource Include="Migrations\202510140603454_InitialCreate.resx">
       <DependentUpon>202510140603454_InitialCreate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510150605542_AddMovimentGame.resx">
+      <DependentUpon>202510150605542_AddMovimentGame.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510150702450_Incremental_TablaMovimientos.resx">
+      <DependentUpon>202510150702450_Incremental_TablaMovimientos.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

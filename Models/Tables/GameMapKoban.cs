@@ -10,6 +10,11 @@ namespace Reservacion.Models.Tables
     [Table("GameMapKoban")]
     public partial class GameMapKoban
     {
+        public GameMapKoban()
+        {
+            GameLevelMovement = new HashSet<GameLevelMovement>();
+        }
+
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         public int GameMapId { get; set; }
@@ -23,6 +28,8 @@ namespace Reservacion.Models.Tables
         [Required]
         public bool IsActive { get; set; }
         public virtual LevelKoban LevelKoban { get; set; }
+        public virtual ICollection<GameLevelMovement> GameLevelMovement { get; set; }
+
 
     }
 }
