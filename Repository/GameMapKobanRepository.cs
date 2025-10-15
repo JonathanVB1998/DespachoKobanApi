@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using static Reservacion.Models.Tables.ConfigKoban;
 
 namespace Reservacion.Repository
 {
@@ -66,17 +67,26 @@ namespace Reservacion.Repository
         public void finishLevel(MovementAddedRequest finishLevel)
         {
             int GameMapId = _context.Set<GameMapKoban>() .Where(g => g.LevelId == finishLevel.LevelId).Select(g => g.GameMapId).FirstOrDefault();
+            int previousGameMapId = _context.Set<GameMapKoban>() .Where(g => g.LevelId == (finishLevel.LevelId - 1)).Select(g => g.GameMapId).FirstOrDefault();
 
-            var existingMovement = _context.Set<GameLevelComplete>().FirstOrDefault(g => g.GameMapId == GameMapId && g.UserId == finishLevel.UserId);
+            var existingLevelComplete = _context.Set<GameLevelComplete>().FirstOrDefault(g => g.GameMapId == GameMapId && g.UserId == finishLevel.UserId);
 
-            if (existingMovement == null)
+            var existingMovement = _context.Set<GameLevelMovement>().FirstOrDefault(g => g.UserId == finishLevel.UserId && g.GameMapId == previousGameMapId);
+
+            int movementsMade = existingMovement.Movement;  // movimientos reales del jugador
+            int minMovements = 12;   // mínimo ideal para completar el nivel
+
+            int pointsLevel1 = CalculateLevelPoints(movementsMade, minMovements);
+
+            if (existingLevelComplete == null)
             {
                 // No existe, agregamos nuevo registro
                 var levelComplete = new GameLevelComplete
                 {
                     GameMapId = GameMapId,
                     UserId = finishLevel.UserId,
-                    TimeFinish = TimeSpan.ParseExact(finishLevel.Minutes, @"m\:ss", null)
+                    TimeFinish = TimeSpan.ParseExact(finishLevel.Minutes, @"m\:ss", null),
+                    Score = pointsLevel1
                 };
 
                 _context.Set<GameLevelComplete>().Add(levelComplete);
@@ -84,13 +94,34 @@ namespace Reservacion.Repository
             else
             {
                 // Existe, actualizamos
-                existingMovement.TimeFinish = TimeSpan.ParseExact(finishLevel.Minutes, @"m\:ss", null);
+                existingLevelComplete.TimeFinish = TimeSpan.ParseExact(finishLevel.Minutes, @"m\:ss", null);
                 // No necesitas llamar a Update() en EF6
             }
             // Guardar cambios
             _context.SaveChanges();
         }
-        
+
+        public int CalculateLevelPoints(int movementsMade, int minMovements)
+        {
+            // Obtener valor máximo de puntos desde ConfigKoban
+            string scoreTotalStr = _context.Set<ConfigKoban>().Where(c => c.ConfigId == 2).Select(c => c.ValueConfig).FirstOrDefault();
+
+            int scoreTotal;
+
+            // Validar que se pueda convertir a int
+            if (!int.TryParse(scoreTotalStr, out scoreTotal))
+            {
+                scoreTotal = 1000; // Valor por defecto si no se puede convertir
+            }
+
+            // Calcular puntos basados únicamente en eficiencia de movimientos
+            double movementPoints = Math.Max(0, scoreTotal * ((double)minMovements / movementsMade));
+
+            // Retornar como int redondeado
+            return (int)Math.Round(movementPoints);
+        }
+
+
         public void resetMovements(MovementAddedRequest movementAdded)
         {
             var movementToDelete = _context.Set<GameLevelMovement>().Where(m => m.UserId == movementAdded.UserId);
