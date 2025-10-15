@@ -78,6 +78,8 @@ namespace Reservacion.Repository
 
             int pointsLevel = CalculateLevelPoints(movementsMade, minMovements);
 
+            if (pointsLevel == 0) pointsLevel = 100;
+
             if (existingLevelComplete == null)
             {
                 // No existe, agregamos nuevo registro
