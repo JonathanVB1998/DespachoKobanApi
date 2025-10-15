@@ -1,4 +1,5 @@
-﻿using Reservacion.Models.Tables;
+﻿using Reservacion.Models.Request;
+using Reservacion.Models.Tables;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,5 +12,6 @@ namespace Reservacion.Repository.IRepository
         string getMapLevel(int level);
         int getTotalMaps();
         string getTimeGame();
+        void MovementAdded(MovementAddedRequest movementAdded);
     }
 }

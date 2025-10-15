@@ -98,5 +98,24 @@ namespace Reservacion.Controllers
             }
         }
 
+        [HttpPost]
+        [Route("movementAdded")]
+        public IHttpActionResult MovementAdded(MovementAddedRequest movementAdded)
+        {
+            try
+            {
+                _manager.MovementAdded(movementAdded);
+
+                return Ok(new GenericResponse
+                {
+                    Data = 1
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
     }
 }

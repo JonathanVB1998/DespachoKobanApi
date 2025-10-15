@@ -1,11 +1,12 @@
-﻿using System;
+﻿using Reservacion.Manager.IManager;
+using Reservacion.Models.Dto;
+using Reservacion.Models.Request;
+using Reservacion.Models.Tables;
+using Reservacion.Repository.IRepository;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using Reservacion.Manager.IManager;
-using Reservacion.Models.Dto;
-using Reservacion.Models.Tables;
-using Reservacion.Repository.IRepository;
 
 namespace Reservacion.Manager
 {
@@ -68,6 +69,11 @@ namespace Reservacion.Manager
         public string getTimeGame()
         {
             return _gameMapKobanRepository.getTimeGame();
+        }
+        
+        public void MovementAdded(MovementAddedRequest movementAdded)
+        {
+            _gameMapKobanRepository.MovementAdded(movementAdded);
         }
     }
 }

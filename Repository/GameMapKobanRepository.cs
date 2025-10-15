@@ -1,4 +1,5 @@
 ﻿using Reservacion.Models;
+using Reservacion.Models.Request;
 using Reservacion.Models.Tables;
 using Reservacion.Repository.IRepository;
 using System;
@@ -30,6 +31,23 @@ namespace Reservacion.Repository
         public string getTimeGame()
         {
             return _context.Set<ConfigKoban>().Where(c => c.ConfigId == 1).Select(c => c.ValueConfig).FirstOrDefault();
+        }
+        
+        public void MovementAdded(MovementAddedRequest movementAdded)
+        {
+            int GameMapId = _context.Set<GameMapKoban>().Where(g => g.LevelId == movementAdded.LevelId).Select(g => g.GameMapId).FirstOrDefault();
+            int movement = _context.Set<GameLevelMovement>().Where(g => g.UserId == movementAdded.UserId && g.GameMapId == GameMapId).Select(g => g.Movement).FirstOrDefault();
+
+            var newMovement = new GameLevelMovement
+            {
+                GameMapId = GameMapId,
+                UserId = movementAdded.UserId,
+                Movement = movement + 1,
+                CreateDate = DateTime.UtcNow
+            };
+
+            _context.Set<GameLevelMovement>().Add(newMovement); // Agregar registro
+            _context.SaveChanges();
         }
     }
 }

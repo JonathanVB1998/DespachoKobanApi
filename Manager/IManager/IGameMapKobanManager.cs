@@ -1,9 +1,10 @@
-﻿using System;
+﻿using Reservacion.Models.Dto;
+using Reservacion.Models.Request;
+using Reservacion.Models.Tables;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using Reservacion.Models.Dto;
-using Reservacion.Models.Tables;
 
 namespace Reservacion.Manager.IManager
 {
@@ -12,5 +13,6 @@ namespace Reservacion.Manager.IManager
         string getMapLevel(int level);
         int getTotalMaps();
         string getTimeGame();
+        void MovementAdded(MovementAddedRequest movementAdded);
     }
 }
