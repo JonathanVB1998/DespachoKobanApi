@@ -1,5 +1,6 @@
 ﻿using Reservacion.Models.Request;
 using Reservacion.Models.Tables;
+using Reservacion.Models.Dto;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,7 +13,9 @@ namespace Reservacion.Repository.IRepository
         string getMapLevel(int level);
         int getTotalMaps();
         string getTimeGame();
+        List<RecordKoban> getRecordKoban();
         void MovementAdded(MovementAddedRequest movementAdded);
+        int userAdded(GamerRequest gamer);
         void recordKoban(MovementAddedRequest record);
         int finishLevel(MovementAddedRequest finishLevel);
         void resetMovements(MovementAddedRequest movementAdded);
