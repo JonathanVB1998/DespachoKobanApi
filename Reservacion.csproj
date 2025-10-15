@@ -284,6 +284,10 @@
     <Compile Include="Migrations\202510150745567_AddProductTable.Designer.cs">
       <DependentUpon>202510150745567_AddProductTable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202510150824581_AddPuntuajeNivelCompletado.cs" />
+    <Compile Include="Migrations\202510150824581_AddPuntuajeNivelCompletado.Designer.cs">
+      <DependentUpon>202510150824581_AddPuntuajeNivelCompletado.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Dto\ErrorMessageDto.cs" />
     <Compile Include="Models\Dto\GameMapKobanDto.cs" />
@@ -484,6 +488,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202510150745567_AddProductTable.resx">
       <DependentUpon>202510150745567_AddProductTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510150824581_AddPuntuajeNivelCompletado.resx">
+      <DependentUpon>202510150824581_AddPuntuajeNivelCompletado.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

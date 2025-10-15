@@ -22,6 +22,9 @@ namespace Reservacion.Models.Tables
 
         [Required]
         public TimeSpan TimeFinish {  get; set; }
+        
+        [Required]
+        public int Score { get; set; }
         public virtual GameMapKoban GameMapKoban { get; set; }
         public virtual UserKoban UserKoban { get; set; }
     }
