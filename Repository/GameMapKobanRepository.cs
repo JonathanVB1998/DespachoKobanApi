@@ -63,6 +63,31 @@ namespace Reservacion.Repository
             // Guardar cambios
             _context.SaveChanges();
         }
+        
+        public void recordKoban(MovementAddedRequest record)
+        {
+            var user = _context.Set<UserKoban>() .Where(g => g.UserId == record.UserId).FirstOrDefault();
+
+            var existingMovement = _context.Set<GameLevelComplete>().Where(g => g.UserId == record.UserId);
+
+            var existing = _context.Set<RecordKoban>().FirstOrDefault(g => g.UserId == record.UserId);
+
+            if (existing == null)
+            {
+                // No existe, agregamos nuevo registro
+                var newrecord = new RecordKoban
+                {
+                    UserId = user.UserId,
+                    NameGamer = user.Name,
+                    Point = existingMovement.Sum(g => g.Score),
+                    time = DateTime.UtcNow
+                };
+
+                _context.Set<RecordKoban>().Add(newrecord);
+            }
+            // Guardar cambios
+            _context.SaveChanges();
+        }
        
         public int finishLevel(MovementAddedRequest finishLevel)
         {

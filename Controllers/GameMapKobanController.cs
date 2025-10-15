@@ -116,6 +116,25 @@ namespace Reservacion.Controllers
                 return InternalServerError(ex);
             }
         }
+        
+        [HttpPost]
+        [Route("recordKoban")]
+        public IHttpActionResult recordKoban(MovementAddedRequest record)
+        {
+            try
+            {
+                _manager.recordKoban(record);
+
+                return Ok(new GenericResponse
+                {
+                    Data = 1
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
 
         [HttpPost]
         [Route("finishLevel")]
