@@ -12,7 +12,7 @@ namespace Reservacion.Models.Tables
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        public int ProductId { get; set; }
+        public string ProductId { get; set; }
 
         [Required]
         public int CategoryId { get; set; }
