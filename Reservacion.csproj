@@ -272,6 +272,10 @@
     <Compile Include="Migrations\202510151950493_Inicial.Designer.cs">
       <DependentUpon>202510151950493_Inicial.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202510210726323_AgregarImagenes.cs" />
+    <Compile Include="Migrations\202510210726323_AgregarImagenes.Designer.cs">
+      <DependentUpon>202510210726323_AgregarImagenes.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Dto\ErrorMessageDto.cs" />
     <Compile Include="Models\Dto\GameMapKobanDto.cs" />
@@ -291,6 +295,7 @@
     <Compile Include="Models\Tables\GameLevelMovement.cs" />
     <Compile Include="Models\Tables\GameMapKoban.cs" />
     <Compile Include="Models\Tables\LevelKoban.cs" />
+    <Compile Include="Models\Tables\Products.cs" />
     <Compile Include="Models\Tables\RecordKoban.cs" />
     <Compile Include="Models\Tables\UserKoban.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -465,6 +470,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Migrations\202510151950493_Inicial.resx">
       <DependentUpon>202510151950493_Inicial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510210726323_AgregarImagenes.resx">
+      <DependentUpon>202510210726323_AgregarImagenes.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
