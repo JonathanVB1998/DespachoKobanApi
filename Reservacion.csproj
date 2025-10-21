@@ -272,6 +272,10 @@
     <Compile Include="Migrations\202510151950493_Inicial.Designer.cs">
       <DependentUpon>202510151950493_Inicial.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202510210737575_ActualizacionProductos.cs" />
+    <Compile Include="Migrations\202510210737575_ActualizacionProductos.Designer.cs">
+      <DependentUpon>202510210737575_ActualizacionProductos.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Dto\ErrorMessageDto.cs" />
     <Compile Include="Models\Dto\GameMapKobanDto.cs" />
@@ -466,6 +470,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Migrations\202510151950493_Inicial.resx">
       <DependentUpon>202510151950493_Inicial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510210737575_ActualizacionProductos.resx">
+      <DependentUpon>202510210737575_ActualizacionProductos.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
