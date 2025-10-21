@@ -11,6 +11,7 @@ namespace Reservacion.Manager.IManager
     public interface IGameMapKobanManager : IBaseManager<GameMapKobanDto, GameMapKoban>
     {
         string getMapLevel(int level);
+        List<Products> getProducts();
         int getTotalMaps();
         List<RecordKobanDto> getRecordKoban();
         string getTimeGame();

@@ -65,6 +65,23 @@ namespace Reservacion.Controllers
         }
 
         [HttpGet]
+        [Route("getProducts")]
+        public IHttpActionResult getProducts()
+        {
+            try
+            {
+                return Ok(new GenericResponse
+                {
+                    Data = _manager.getProducts()
+                });
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [HttpGet]
         [Route("getTotalMaps")]
         public IHttpActionResult getTotalMaps()
         {

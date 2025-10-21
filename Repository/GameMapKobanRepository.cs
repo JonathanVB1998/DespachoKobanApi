@@ -24,6 +24,12 @@ namespace Reservacion.Repository
         {
             return _context.Set<GameMapKoban>().Where(m => m.LevelId == level).Select(m => m.Map).FirstOrDefault();
         }
+        public List<Products> getProducts()
+        {
+            var products = _context.Set<Products>().ToList();
+
+            return products;
+        }
 
         public List<RecordKoban> getRecordKoban()
         {
